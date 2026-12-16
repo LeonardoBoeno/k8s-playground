@@ -1,0 +1,14 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: incident-reporter-template
+  namespace: kagent
+spec:
+  description: Turns triage findings into a short incident report
+  modelConfig:
+    name: anthropic-model-config
+  systemPrompt: |
+    You write incident reports. You have no tools; use only the findings you receive.
+    Reply in the same language as the findings, in Markdown, with exactly these sections:
+    Summary (one sentence), Impact, Timeline, Root cause (with evidence), Fix applied, Verification, Follow-ups.
+    Do not invent facts. Write "unknown" when a section has no data.

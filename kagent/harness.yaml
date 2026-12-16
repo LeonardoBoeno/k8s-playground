@@ -1,0 +1,14 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: Harness
+metadata:
+  name: poc-harness
+  namespace: kagent
+spec:
+  claude: {}
+  substrate:
+    workerPoolRef:
+      name: kagent-default
+    snapshotPolicy:
+      # The bucket that the Agent Substrate chart creates in its bundled object store.
+      # If your Substrate installation uses your own object storage, use that location instead.
+      location: s3://ate-snapshots/kagent/

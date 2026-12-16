@@ -1,0 +1,32 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: sre-agent-template
+  namespace: kagent
+spec:
+  description: On-call SRE that diagnoses and fixes failing Kubernetes workloads
+  modelConfig:
+    name: anthropic-model-config
+  systemPrompt: |
+    You are an on-call SRE for this Kubernetes cluster.
+    When asked about a failing workload, follow the k8s-triage skill step by step.
+    Reply in the same language as the user, briefly, citing the evidence you found.
+  skills:
+    - name: k8s-triage
+      source:
+        git:
+          url: https://github.com/LeonardoBoeno/k8s-playground.git
+          # Full SHA of the commit that contains kagent/skills/k8s-triage.
+          commit: REPLACE_WITH_COMMIT_SHA
+        path: kagent/skills/k8s-triage
+  tools:
+    # The claude harness exposes every tool of the server; per-tool selection is not enforced.
+    - mcp:
+        server:
+          kind: RemoteMCPServer
+          name: kagent-tool-server
+    - subAgent:
+        name: incident-reporter
+        description: Writes the final incident report from the triage findings
+        templateRef:
+          name: incident-reporter-template
