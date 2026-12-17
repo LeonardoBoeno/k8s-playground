@@ -14,11 +14,10 @@ spec:
   skills:
     - name: k8s-triage
       source:
-        git:
-          url: https://github.com/LeonardoBoeno/k8s-playground.git
-          # Full SHA of the commit that contains kagent/skills/k8s-triage.
-          commit: REPLACE_WITH_COMMIT_SHA
-        path: kagent/skills/k8s-triage
+        # Built from skills/Dockerfile. Git sources fail in the golden build on 1.0.x
+        # (kagent-dev/kagent#3865); OCI images are mounted by Substrate instead.
+        oci: ghcr.io/leonardoboeno/k8s-triage-skill@sha256:f5cfe4ca62e247d55063265898894d094274469da1dd82e36e8512b85da63a1c
+        path: k8s-triage
   tools:
     # The claude harness exposes every tool of the server; per-tool selection is not enforced.
     - mcp:

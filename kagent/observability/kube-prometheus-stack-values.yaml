@@ -1,0 +1,19 @@
+alertmanager:
+  enabled: false
+nodeExporter:
+  enabled: false
+prometheus:
+  prometheusSpec:
+    # Scrape every ServiceMonitor/PodMonitor in the cluster, not only this release's.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+grafana:
+  additionalDataSources:
+    - name: Tempo
+      type: tempo
+      uid: tempo
+      url: http://tempo.telemetry.svc.cluster.local:3100
+    - name: Loki
+      type: loki
+      uid: loki
+      url: http://loki.telemetry.svc.cluster.local:3100
