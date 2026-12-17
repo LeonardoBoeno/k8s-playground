@@ -23,6 +23,7 @@ Agents built with ad hoc scripts and SDKs are hard to operate: no standard deplo
 | [k8sgpt](https://k8sgpt.ai) | Scans the cluster and explains problems | Analyzer, not a general agent runtime |
 | [HolmesGPT](https://github.com/robusta-dev/holmesgpt) | AI root cause analysis for alerts | Investigation focused, runs as a CLI or service |
 | [Botkube](https://botkube.io) | ChatOps for Kubernetes | Chat interface first, agents are secondary |
+| [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | Managed runtime to deploy and operate agents (isolated sessions, tool gateway, identity, memory, observability) | Managed AWS service, not Kubernetes native or self-hosted |
 | LangGraph, CrewAI | General agent frameworks | Libraries: you build deployment, isolation and observability yourself |
 
 ## How does it work?
